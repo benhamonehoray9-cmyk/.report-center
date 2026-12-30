@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPORT CENTER</title>
+<style>
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 40px 15px;
+}
+.box {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #171717;
+  border: 1px solid red;
+  border-radius: 18px;
+}
+h1 { color: red; }
+input {
+  padding: 14px;
+  width: 85%;
+  background: black;
+  color: white;
+  border: 1px solid red;
+  border-radius: 8px;
+}
+button {
+  padding: 14px;
+  width: 95%;
+  margin-top: 15px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>☠ REPORT CENTER</h1>
+<p>TIKTOK PROFILE TOOL</p>
+<input id="user" placeholder="@username">
+<button onclick="openProfile()">OPEN PROFILE</button>
+<p id="msg"></p>
+</div>
+<script>
+function openProfile() {
+let user = document.getElementById("user").value.trim().replace("@","");
+if (!/^[a-zA-Z0-9._]{1,24}$/.test(user)) {
+document.getElementById("msg").innerText="שם משתמש לא תקין";
+return;
+}
+window.open("https://www.tiktok.com/@" + user, "_blank");
+}
+</script>
+</body>
+</html>
